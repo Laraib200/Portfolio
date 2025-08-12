@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio - Apps Showcase</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #fff;
+      padding: 10px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      background: linear-gradient(to right, #5f4dee, #01bcd5);
+      color: white;
+      border-radius: 12px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      margin-right: 10px;
+    }
+
+    .logo-name {
+      font-size: 20px;
+      font-weight: bold;
+      background: linear-gradient(to right, #5f4dee, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-subtitle {
+      font-size: 12px;
+      color: #888;
+      margin-left: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+
+    .nav-links a:first-child {
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    .nav-links a:last-child {
+      background: linear-gradient(to right, #5f4dee, #01bcd5);
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background-color: #222;
+      color: #fff;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .app-description {
+      max-width: 800px;
+      margin: 10px auto 15px auto;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.6;
+      animation: fadeIn 1s ease-in;
+      color: #fff;
+      background-color: #333;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .tool-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .tool-pill {
+      background: linear-gradient(45deg, #5f4dee, #01bcd5);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(95, 77, 238, 0.7);
+      animation: glow 2s infinite ease-in-out;
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(95, 77, 238, 0.7);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(1, 188, 213, 0.9);
+      }
+    }
+
+    .app-section {
+      padding: 20px;
+      overflow-x: auto;
+      white-space: nowrap;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .cards-container {
+      display: flex;
+      gap: 20px;
+    }
+
+    .iphone-card {
+      flex: 0 0 auto;
+      width: 250px;
+      height: 500px;
+      background-color: #000;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .iphone-notch {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 25px;
+      background-color: #000;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+      z-index: 5;
+    }
+
+    .iphone-screen {
+      width: 100%;
+      height: 100%;
+      background-color: #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .iphone-card:hover .iphone-screen {
+      transform: scale(1.03);
+    }
+
+    .iphone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .image-caption {
+      font-size: 13px;
+      color: #fff;
+      font-weight: bold;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media(min-width: 768px) {
+      .app-section {
+        overflow-x: visible;
+      }
+      .cards-container {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .iphone-card {
+        flex: 0 0 calc(20% - 20px);
+      }
+    }
+
+    @media(max-width: 500px) {
+      .iphone-card {
+        width: 200px;
+        height: 400px;
+      }
+    }
+
+    /* Responsive additions */
+    @media (max-width: 767px) {
+      .app-section {
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 10px 10px;
+      }
+
+      .cards-container {
+        display: inline-flex;
+        gap: 15px;
+      }
+
+      .iphone-card {
+        width: 180px !important;
+        height: 360px !important;
+        flex: 0 0 auto !important;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        padding: 10px 15px;
+      }
+
+      .logo-container {
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .nav-links a {
+        margin: 5px 8px;
+      }
+
+      .logo-subtitle {
+        display: none;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .iphone-card {
+        width: 140px !important;
+        height: 280px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo-container">
+    <div class="logo-box">LA</div>
+    <div class="logo-name">LARAIB SOHAIL ALAM</div>
+    <div class="logo-subtitle">Full Stack Developer</div>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+  </div>
+</nav>
+
+<header>
+  <h1>My App Portfolio</h1>
+  <p>Showcasing my recent mobile app designs</p>
+</header>
+
+<!-- Nikkah Plus Section -->
+<h2>Nikkah Plus</h2>
+<div class="app-description">
+  Nikkah Plus is a modern matrimonial app designed for the Muslim community.<br>
+  It offers elegant profile discovery, privacy-first features, and real-time chat.<br>
+  With a swipe-based UI, users can find compatible matches effortlessly.<br>
+  The app also emphasizes Islamic values and verified connections.<br>
+  Designed with a clean, welcoming, and intuitive user experience.
+</div>
+<div class="tool-pills">
+  <div class="tool-pill">Flutter</div>
+  <div class="tool-pill">Dart</div>
+  <div class="tool-pill">Firebase</div>
+  <div class="tool-pill">Python</div>
+  <div class="tool-pill">MongoDB</div>
+  <div class="tool-pill">Git</div>
+  <div class="tool-pill">GitHub</div>
+</div>
+<div class="app-section">
+  <div class="cards-container">
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="Discover Matches - Swipe Right.png" alt="Swipe Right">
+      </div>
+      <div class="image-caption">Swipe through potential matches</div>
+    </div>
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="Discover Matches - Its a Match.png" alt="It's a Match">
+      </div>
+      <div class="image-caption">Celebrate when it's a match!</div>
+    </div>
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="GET STARTED - SIGN UP.png" alt="Sign Up">
+      </div>
+      <div class="image-caption">Quick sign-up process</div>
+    </div>
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="sign In.png" alt="Sign In">
+      </div>
+      <div class="image-caption">Secure sign-in screen</div>
+    </div>
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="sign up.png" alt="Sign Up Screen">
+      </div>
+      <div class="image-caption">Create your new profile</div>
+    </div>
+  </div>
+</div>
+
+<!-- Sparkle App Section -->
+<h2>Sparkle App</h2>
+<div class="app-description">
+  Sparkle is a self-discovery and personality profiling app for Gen Z users.<br>
+  It guides users through interactive questions and vibe checkers.<br>
+  Sparkle builds fun, shareable profiles with gamified elements.<br>
+  Users can learn more about themselves and connect with like-minded people.<br>
+  Bright visuals and a conversational tone make Sparkle unique and engaging.
+</div>
+<div class="tool-pills">
+  <div class="tool-pill">Flutter</div>
+  <div class="tool-pill">Dart</div>
+  <div class="tool-pill">Firebase</div>
+  <div class="tool-pill">Python</div>
+  <div class="tool-pill">MongoDB</div>
+  <div class="tool-pill">Git</div>
+  <div class="tool-pill">GitHub</div>
+</div>
+<div class="app-section">
+  <div class="cards-container">
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="Get started (1).png" alt="Sparkle Start">
+      </div>
+      <div class="image-caption">Start your Sparkle journey</div>
+    </div>
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="About you 4 - Location.png" alt="Location">
+      </div>
+      <div class="image-caption">Share your location & info</div>
+    </div>
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="Let's know your vibe.png" alt="Vibe">
+      </div>
+      <div class="image-caption">Tell us your vibe</div>
+    </div>
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="Tell us more about you.png" alt="More About You">
+      </div>
+      <div class="image-caption">Customize your personality</div>
+    </div>
+    <div class="iphone-card">
+      <div class="iphone-notch"></div>
+      <div class="iphone-screen">
+        <img src="Discover Matches - Swipe Right (1).png" alt="Matches">
+      </div>
+      <div class="image-caption">Find your perfect match</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

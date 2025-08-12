@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laraib Sohail Alam — Home</title>
+
+  <!-- Internal CSS -->
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --accent:#6b5b95;
+      --accent-2:#f08ca3;
+      --muted:#7b7b7b;
+      --glass: rgba(255,255,255,0.8);
+      --shadow: 0 6px 18px rgba(20,20,50,0.08);
+      --radius:14px;
+      --nav-h:64px;
+      --max-w:1100px;
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background: linear-gradient(180deg,#fbfbff 0%, #f6f7fb 100%);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* NAV */
+    .nav{
+      height:var(--nav-h);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      backdrop-filter: blur(6px);
+      position:sticky;
+      top:0;
+      z-index:50;
+      box-shadow:0 2px 8px rgba(16,16,40,0.04);
+      background: linear-gradient(90deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+    }
+    .nav .container{
+      width:100%;
+      max-width:var(--max-w);
+      padding:12px 20px;
+      display:flex;
+      align-items:center;
+      gap:20px;
+      justify-content:space-between;
+    }
+
+    /* Logo */
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:46px;
+      height:46px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--accent), #5f7bc1);
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      transform:rotate(-6deg);
+      box-shadow: 0 6px 18px rgba(107,91,149,0.26), inset 0 -6px 18px rgba(255,255,255,0.06);
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+    @keyframes logoFloat{
+      0%{transform: translateY(0) rotate(-6deg)}
+      50%{transform: translateY(-6px) rotate(-2deg)}
+      100%{transform: translateY(0) rotate(-6deg)}
+    }
+
+    .brand h1{
+      font-size:16px;
+      letter-spacing:0.6px;
+      margin-bottom:2px;
+      line-height:1;
+    }
+    .brand p{font-size:11px;color:var(--muted)}
+
+    /* nav links */
+    .navlinks{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .navlinks a{
+      text-decoration:none;
+      color:#333;
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      transition:all .22s ease;
+    }
+    .navlinks a:hover{
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .btn-ghost{
+      border:1px solid rgba(20,20,40,0.06);
+      padding:8px 14px;
+      border-radius:12px;
+      background:transparent;
+    }
+
+    /* MAIN container */
+    .main{
+      max-width:var(--max-w);
+      margin:28px auto;
+      padding:0 20px 80px;
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      gap:32px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.6));
+      border-radius:var(--radius);
+      padding:34px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-left{
+      flex:1 1 420px;
+    }
+    .eyebadge{
+      display:inline-block;
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      font-weight:700;
+      padding:6px 10px;
+      border-radius:999px;
+      margin-bottom:14px;
+      font-size:13px;
+      box-shadow:0 6px 18px rgba(160,120,170,0.12);
+    }
+    .hero h2{
+      font-size:28px;
+      margin-bottom:12px;
+      line-height:1.12;
+    }
+    .hero p.lead{color:var(--muted); margin-bottom:18px}
+    .hero .cta{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .primary{
+      background: linear-gradient(90deg,var(--accent), #4f9fd6);
+      color:white;
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: 0 8px 26px rgba(79,159,214,0.18);
+    }
+
+    /* Hero right image */
+    .hero-right{
+      width:420px;
+      max-width:45%;
+      display:flex;
+      justify-content:center;
+    }
+    .img-card{
+      width:100%;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 10px 30px rgba(16,20,50,0.06);
+      transform:translateY(0);
+      transition:transform .4s ease;
+    }
+    .img-card:hover{transform:translateY(-8px)}
+    .img-card img{width:100%;display:block}
+
+    /* About & Skills */
+    .section{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:20px;
+      align-items:start;
+    }
+    .about{
+      background:var(--card);
+      padding:20px;
+      border-radius:12px;
+      box-shadow: var(--shadow);
+    }
+    .about h3{margin-bottom:10px}
+    .about p{color:var(--muted); margin-bottom:12px; font-size:15px}
+
+    .skills{
+      background:var(--card);
+      padding:20px;
+      border-radius:12px;
+      box-shadow: var(--shadow);
+    }
+    .skill-buttons{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .skill{
+      padding:8px 12px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(107,91,149,0.12), rgba(240,140,163,0.06));
+      border:1px solid rgba(120,120,160,0.06);
+      font-weight:700;
+      font-size:13px;
+    }
+
+    /* Image cards under skills */
+    .skill-cards{
+      margin-top:10px;
+      display:grid;
+      gap:12px;
+    }
+    .card-skill{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:12px;
+      border-radius:10px;
+      background:linear-gradient(180deg, #fff, #fcfcff);
+      box-shadow: 0 6px 20px rgba(100,100,140,0.04);
+      transition: transform .32s ease, box-shadow .32s ease;
+    }
+    .card-skill:hover{
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 16px 40px rgba(100,100,140,0.07);
+    }
+    .card-skill img{
+      width:86px;
+      height:86px;
+      object-fit:cover;
+      border-radius:10px;
+      flex-shrink:0;
+    }
+    .card-skill .meta{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .meta h4{font-size:15px}
+    .meta p{font-size:13px;color:var(--muted)}
+
+    /* Footer */
+    footer{
+      margin-top:28px;
+      background:transparent;
+      padding:24px 10px;
+      display:flex;
+      justify-content:center;
+    }
+    .footer-inner{
+      max-width:var(--max-w);
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:8px 20px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* Small screens */
+    @media (max-width:900px){
+      .hero{flex-direction:column-reverse;padding:20px}
+      .hero-right{max-width:100%;width:100%}
+      .section{grid-template-columns:1fr}
+      .nav .container{padding:8px 14px}
+      .brand h1{font-size:14px}
+    }
+    @media (max-width:480px){
+      .logo{width:40px;height:40px;font-size:15px;border-radius:10px}
+      .hero h2{font-size:20px}
+      .hero p.lead{font-size:14px}
+      .brand p{display:none}
+      .navlinks{display:none}
+      .main{padding:0 14px 80px}
+    }
+
+    /* little flourish on name */
+    .name-animate{
+      display:inline-block;
+      background: linear-gradient(90deg,#4f9fd6,#6b5b95,#f08ca3);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight:800;
+      letter-spacing:0.6px;
+      animation: slideGradient 3.5s linear infinite;
+    }
+    @keyframes slideGradient{
+      0%{background-position:0%}
+      50%{background-position:100%}
+      100%{background-position:0%}
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LA</div>
+        <div>
+          <h1 class="name-animate">LARAIB SOHAIL ALAM</h1>
+          <p>Full Stack Developer</p>
+        </div>
+      </div>
+
+      <div class="navlinks" role="navigation" aria-label="main navigation">
+        <a href="index.html" class="btn-ghost">Home</a>
+        <a href="portfolio.html" class="primary">Portfolio</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- HERO -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-left">
+        <span class="eyebadge">Hey! I am Laraib</span>
+        <h2>Hey I am <span class="name-animate">Laraib</span>, A Full Stack Developer</h2>
+        <p class="lead">I build mobile and web applications with beautiful UI and reliable backend. I love crafting user-focused solutions and learning new tech every day.</p>
+
+        <div class="cta">
+          <a class="primary" href="portfolio.html">See Projects</a>
+          <a class="btn-ghost" href="#about">About Me</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="img-card" aria-hidden="true">
+          <!-- About-section image (gir.jpg) -->
+          <img src="gir.jpg" alt="Laraib working on laptop illustration">
+        </div>
+      </div>
+    </section>
+
+    <!-- About + Skills -->
+    <section class="section" id="about">
+      <div class="about">
+        <h3>About Me</h3>
+        <p>I'm a software developer with experience in building full-stack mobile and web apps. I enjoy turning ideas into products, collaborating with teams, and solving real user problems. I keep learning and applying new technologies to deliver efficient, polished solutions.</p>
+        <p style="color:var(--muted); font-size:13px;"></p>
+      </div>
+
+      <aside class="skills" aria-label="Skills">
+        <h3>Skills</h3>
+        <div class="skill-buttons" role="list">
+          <div class="skill">Flutter</div>
+          <div class="skill">Dart</div>
+          <div class="skill">MongoDB</div>
+          <div class="skill">Python</div>
+          <div class="skill">Git</div>
+          <div class="skill">GitHub</div>
+          <div class="skill">Figma</div>
+          <div class="skill">Firebase</div>
+        </div>
+
+        <div class="skill-cards">
+          <!-- Skill image card 1 (gir.jpg used again for first as requested) -->
+          <div class="card-skill">
+            <img src="gir.jpg" alt="Profile / about illustration">
+            <div class="meta">
+              <h4>About Illustration</h4>
+              <p class="muted">A simple illustration representing me working on projects.</p>
+            </div>
+          </div>
+
+          <!-- Skill image card 2 (pic1.jpg) -->
+          <div class="card-skill">
+            <img src="pic1.jpg" alt="Skills icons illustration">
+            <div class="meta">
+              <h4>Skills Snapshot</h4>
+              <p class="muted">Visual summary of technologies I work with (Flutter, Dart, MongoDB, Python, Git).</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- small contact CTA -->
+    <section style="margin-top:18px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+      <div style="background:var(--card); padding:12px 16px; border-radius:12px; box-shadow:var(--shadow)">
+        <strong>Contact me</strong><div style="color:var(--muted);margin-top:6px;">Email: <a href="mailto:laraibalam2002@gmail.com">laraibalam2002@gmail.com</a></div>
+      </div>
+
+      <div style="color:var(--muted); font-size:13px;"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div>© <strong>Laraib Sohail Alam</strong> — Full Stack Developer</div>
+        <div>Contact: <a href="mailto:laraibalam2002@gmail.com">laraibalam2002@gmail.com</a></div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Internal JS -->
+  <script>
+    // Small JS: highlight current nav, smooth scroll
+    (function(){
+      // Highlight active nav
+      const links = document.querySelectorAll('.navlinks a');
+      links.forEach(a => {
+        if(location.pathname.endsWith(a.getAttribute('href')) || (location.pathname === '/' && a.getAttribute('href') === 'index.html')){
+          a.style.boxShadow = 'var(--shadow)';
+        }
+      });
+
+      // simple smooth scroll for anchor
+      document.querySelectorAll('a[href^="#"]').forEach(el=>{
+        el.addEventListener('click', e=>{
+          e.preventDefault();
+          const t = document.querySelector(el.getAttribute('href'));
+          if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
